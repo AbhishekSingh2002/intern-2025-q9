@@ -97,20 +97,57 @@ Service health check.
 3. Run the server: `python -m uvicorn src.main:app --reload`
 4. Access the API documentation at: http://localhost:8000/docs
 
-## Usage
+## Example Usage
 
-### FastAPI Server
-```bash
-# Run the server
-python -m uvicorn src.main:app --reload
+### CLI Chat Session
+```
+=== Chat Database Logger CLI ===
+All conversations are saved to SQLite database.
+Commands: 'quit' to exit, 'history' to see recent chats, 'stats' for database stats
+--------------------------------------------------
 
-# Or use the main.py directly
-python src/main.py
+You: Hii
+
+Assistant: Hello! How can I help you today?
+[Tokens: 8, Saved at: 2025-08-25T17:31:30.771965]
+
+You: weather
+
+Assistant: It appears you did not ask a specific question about the weather. To help you better, could you please specify the location and the type of weather information you are looking for? For example, "What is the current weather in New York City?" or "Will it rain in London tomorrow?" I'm here to help!
+[Tokens: 76, Saved at: 2025-08-25T17:31:39.194458]
+
+You: tell me a joke
+
+Assistant: Sure, here's a classic one for you:
+
+Why don't scientists trust atoms?
+
+Because they make up everything!
+
+I hope that brings a smile to your face! If you're in need of more jokes or just want to chat, feel free to ask!
+[Tokens: 58, Saved at: 2025-08-25T17:32:08.322780]
 ```
 
-### CLI Chat Interface
+### API Server
 ```bash
+# Start the server
+python src/main.py
+
+# In another terminal, test the API:
+curl -X POST "http://localhost:8000/chat" ^
+     -H "Content-Type: application/json" ^
+     -d "{\"message\": \"Hello, how are you?\"}"
+```
+
+### View Chat History
+```bash
+# Using the CLI
 python src/cli_chat.py
+# Then type 'history' to see recent chats
+# Or 'stats' to see usage statistics
+
+# Or via API
+curl "http://localhost:8000/history?limit=5"
 ```
 
 ### API Examples
